@@ -1,4 +1,4 @@
-import type { AuthvoraConfig, User } from "./types.js";
+import type { User } from "./types.js";
 
 function decodeJWTPayload(token: string): Record<string, unknown> | null {
   const parts = token.split(".");
@@ -11,7 +11,7 @@ function decodeJWTPayload(token: string): Record<string, unknown> | null {
   }
 }
 
-export function authvoraMiddleware(_config: AuthvoraConfig) {
+export function authvoraMiddleware(_config: { baseUrl: string; tenantId: string }) {
   return async (req: { headers?: { authorization?: string }; authvora?: unknown }, res: { status: (code: number) => { json: (body: unknown) => void } }, next: () => void) => {
     const authHeader = req.headers?.authorization;
     if (!authHeader?.startsWith("Bearer ")) {

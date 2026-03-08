@@ -1,3 +1,4 @@
+import { DEFAULT_BASE_URL } from "./types.js";
 import type { AuthvoraConfig, AuthvoraError, TokenPair } from "./types.js";
 
 export class AuthvoraClient {
@@ -12,7 +13,7 @@ export class AuthvoraClient {
   readonly tenantId: string;
 
   constructor(config: AuthvoraConfig) {
-    this._baseUrl = config.baseUrl.replace(/\/$/, "");
+    this._baseUrl = (config.baseUrl ?? DEFAULT_BASE_URL).replace(/\/$/, "");
     this._tenantId = config.tenantId;
     this.apiKey = config.apiKey;
     this.baseUrl = this._baseUrl;

@@ -1,7 +1,9 @@
+export const DEFAULT_BASE_URL = "https://api.authvora.com";
+
 export interface AuthvoraConfig {
-  baseUrl: string; // API gateway URL (e.g., "https://auth.example.com")
-  tenantId: string; // Tenant UUID
-  apiKey?: string; // Optional API key for server-side operations
+  tenantId: string;
+  baseUrl?: string;
+  apiKey?: string;
 }
 
 export interface User {

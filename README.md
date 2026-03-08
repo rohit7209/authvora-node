@@ -13,9 +13,15 @@ npm install @authvora/node
 ```typescript
 import { Authvora } from "@authvora/node";
 
+// Cloud — just your tenant ID
 const authvora = new Authvora({
-  baseUrl: "https://auth.yourapp.com",
   tenantId: "your-tenant-id",
+});
+
+// Self-hosted — override the base URL
+const authvora = new Authvora({
+  tenantId: "your-tenant-id",
+  baseUrl: "https://auth.mycompany.com",
 });
 ```
 
@@ -101,10 +107,7 @@ import express from "express";
 import { Authvora } from "@authvora/node";
 
 const app = express();
-const authvora = new Authvora({
-  baseUrl: "https://auth.yourapp.com",
-  tenantId: "your-tenant-id",
-});
+const authvora = new Authvora({ tenantId: "your-tenant-id" });
 
 // Protect all routes under /api
 app.use("/api", authvora.middleware());
@@ -126,17 +129,17 @@ The middleware:
 
 ```typescript
 const authvora = new Authvora({
-  baseUrl: "https://auth.yourapp.com", // Authvora API URL (required)
-  tenantId: "your-tenant-id",          // Tenant UUID (required)
-  apiKey: "your-api-key",              // API key for server-side calls (optional)
+  tenantId: "your-tenant-id",
+  baseUrl: "https://auth.mycompany.com", // optional, defaults to https://api.authvora.com
+  apiKey: "your-api-key",                // optional, for server-side calls
 });
 ```
 
-| Option | Type | Required | Description |
-|--------|------|----------|-------------|
-| `baseUrl` | `string` | Yes | Authvora API gateway URL |
-| `tenantId` | `string` | Yes | Your tenant UUID |
-| `apiKey` | `string` | No | API key sent as `X-API-Key` header |
+| Option | Type | Required | Default | Description |
+|--------|------|----------|---------|-------------|
+| `tenantId` | `string` | Yes | — | Your tenant UUID |
+| `baseUrl` | `string` | No | `https://api.authvora.com` | Authvora API URL (override for self-hosted) |
+| `apiKey` | `string` | No | — | API key sent as `X-API-Key` header |
 
 ## Error Handling
 
